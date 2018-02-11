@@ -1,4 +1,4 @@
 # iPxs user guide
-colección accesible aquí 
+iPxs can be downloaded [here](https://github.com/sergicuen/collection-iPxs) 
 ## Módulos
 ## Módulos
