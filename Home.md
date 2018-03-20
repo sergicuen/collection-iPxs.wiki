@@ -78,15 +78,15 @@ En el ejemplo `Mux2ConstStream.ice` se utiliza el `PxsMux` para controlar que pa
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/Mux2.JPG)
 
-La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la señal de control cambia en función de la posición del pixel en el monitor. El efecto es que un stream se muestra sólo en una zona central cuadrada y el otro fuera de esta zona
+La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la señal de control cambia en función de la posición del pixel en el monitor. El efecto es que un stream se muestra sólo en una zona central cuadrada y el otro fuera de esta zona.
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/MuxCtrl.JPG)
 
-En el ejemplo  se utilizan las coordenadas para seleccionar el stream1 en la primera mitad de la imagen y el stream2 en la segunda mitad de la imagen.  
 
 ##Créditos
-
-*
+El proyecto iPXS se ha nutrido de la información obtenida de los siguientes proyectos:
+* [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki)
+* [Screen-logo](https://github.com/juanmard/screen-logo)
 
 ## Autor
 
