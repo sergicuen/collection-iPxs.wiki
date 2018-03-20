@@ -49,7 +49,7 @@ Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el co
 
 **Patrones generados con imágenes** otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero .list y el comando:
 * `$readmemh(FILE, memory)` si los pixels están escritos en hexadecimal
-* `$readmemh(FILE, memory)` si los pixels están escritos en binario
+* `$readmemb(FILE, memory)` si los pixels están escritos en binario
 
 El core PxsLogoPattern genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
 * addr= Y*ancho + X
