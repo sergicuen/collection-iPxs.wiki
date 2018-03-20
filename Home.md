@@ -83,7 +83,7 @@ La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la s
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/MuxCtrl.JPG)
 
 
-##Créditos
+## Créditos
 El proyecto iPXS se ha nutrido de la información obtenida de los siguientes proyectos:
 * [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki)
 * [Screen-logo](https://github.com/juanmard/screen-logo)
