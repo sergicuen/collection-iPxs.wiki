@@ -19,8 +19,6 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
 Para aquellas placas que no incluyan salida VGA se recomienda consultar este [tutorial](https://github.com/Obijuan/MonsterLED/wiki) del maestro Obijuan, donde se puede encontrar una sencilla implementación de adaptador de señales digitales a VGA 
 
-***
-
 
 ## Conceptos básicos
 iPXS trabaja con **streams** de video. Un stream es un contenedor que incluye  algunos de estos elementos:
@@ -44,18 +42,20 @@ El proyecto más básico con iPXS consiste en generar un simple stream de video 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/BasicProject.JPG)
 
 El core `PxsSyncGen`, genera un stream VGA (`VGAStr`) que incluye sólo las sincronías VGA, las coordenadas (X,Y) y la señal que indica los pixels visibles de la imagen (`ActiveVideo`). El stream se va actualizando ciclo a ciclo con el reloj `px_clk` (pixel clock).
-`VGAStr` pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111 (1bit por canal). El resultado es un stream de video (`RGBStr`) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core `PxsVGAComp` que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
+`VGAStr` pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111. El resultado es un stream de video (`RGBStr`) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core `PxsVGAComp` que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
 
 ## Patrones de video (Patterns)
 Un **video pattern** no es más que una imagen, estática o dinámica, que se suele utilizar para comprobar que la transmisión de video es correcta. La forma más sencilla de generar patrones de video es utilizar las coordenadas para calcular el color de cada pixel.
-Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el core `PxsBarsColorPattern` utiliza los bits 5, 4 y 3 de las coordenadaX como canales RGB. Estos bits solo cambian cada 8 posiciones generando un patrón de barras verticales (ver `ColorBarsStream.ice`).   
+Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el core `PxsBarsColorPattern` utiliza los bits 5, 4 y 3 de las coordenadaX como canales RGB. Estos bits cambian cada 8 posiciones generando un patrón de barras verticales (ver `ColorBarsStream.ice`).   
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/VPattern.JPG)
 
-**Patrones generados con imágenes** otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero `.list `y el comando:
+**Patrones generados con imágenes**: otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero `.list `y el comando:
 * `$readmemh(FILE, memory)` si los pixels están escritos en hexadecimal
 * `$readmemb(FILE, memory)` si los pixels están escritos en binario
 
-El core `PxsLogoPattern` genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
+El core `PxsLogoPattern` genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. 
+
+La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
 * `addr<= Y*ancho + X`
 
 Si las dimensiones de la imagen son potencias de 2, la dirección puede generarse fácilmente concatenando las coordenadas X,Y del pixel y ahorrando operaciones (recursos de la FPGA):
