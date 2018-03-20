@@ -85,8 +85,8 @@ La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la s
 
 ## Créditos
 El proyecto iPXS se ha nutrido de la información obtenida de los siguientes proyectos:
-* [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki)
-* [Screen-logo](https://github.com/juanmard/screen-logo)
+* [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki) de @Obijuan
+* [Screen-logo](https://github.com/juanmard/screen-logo) de @Juanmard
 
 ## Autor
 
