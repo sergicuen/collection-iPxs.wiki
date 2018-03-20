@@ -17,6 +17,10 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ### Compatibilidad
 Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
+Para aquellas placas que no incluyan salida VGA se recomienda consultar este [tutorial](https://github.com/Obijuan/MonsterLED/wiki) del maestro Obijuan, donde se puede encontrar una sencilla implementación de adaptador de señales digitales a VGA 
+
+***
+
 
 ## Conceptos básicos
 iPXS trabaja con **streams** de video. Un stream es un contenedor que incluye  algunos de estos elementos:
