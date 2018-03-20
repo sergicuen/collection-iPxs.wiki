@@ -40,7 +40,7 @@ El proyecto más básico con iPXS consiste en generar un simple stream de video 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/BasicProject.JPG)
 
 El core `PxsSyncGen`, genera un stream VGA (`VGAStr`) que incluye sólo las sincronías VGA, las coordenadas (X,Y) y la señal que indica los pixels visibles de la imagen (`ActiveVideo`). El stream se va actualizando ciclo a ciclo con el reloj `px_clk` (pixel clock).
-`VGAStr` pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111 (todos del mismo color). El resultado es un stream de video (RGBStr) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core PxsVGAComp que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
+`VGAStr` pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111 (1bit por canal). El resultado es un stream de video (`RGBStr`) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core `PxsVGAComp` que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
 
 ## Patrones de video (Patterns)
 Un **video pattern** no es más que una imagen, estática o dinámica, que se suele utilizar para comprobar que la transmisión de video es correcta. La forma más sencilla de generar patrones de video es utilizar las coordenadas para calcular el color de cada pixel.
