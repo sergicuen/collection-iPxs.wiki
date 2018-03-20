@@ -39,42 +39,42 @@ El proyecto más básico con iPXS consiste en generar un simple stream de video 
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/BasicProject.JPG)
 
-El core PxsSyncGen, genera un stream VGA (VGAStr) que incluye sólo las sincronías VGA, las coordenadas (X,Y) y la señal que indica los pixels visibles de la imagen (ActiveVideo). El stream se va actualizando ciclo a ciclo con el reloj px_clk (pixel clock).
-VGAStr pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111 (todos del mismo color). El resultado es un stream de video (RGBStr) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core PxsVGAComp que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
+El core `PxsSyncGen`, genera un stream VGA (`VGAStr`) que incluye sólo las sincronías VGA, las coordenadas (X,Y) y la señal que indica los pixels visibles de la imagen (`ActiveVideo`). El stream se va actualizando ciclo a ciclo con el reloj `px_clk` (pixel clock).
+`VGAStr` pasa al core PxsRGB que se encarga de añadir los pixels tipo RGB111 (todos del mismo color). El resultado es un stream de video (RGBStr) que conectado a un monitor generará una imagen estática monocolor. Para ello se utiliza el core PxsVGAComp que se encarga de extraer los componentes del stream y descartar los que no son necesarios para la visualización.
 
 ## Patrones de video (Patterns)
 Un **video pattern** no es más que una imagen, estática o dinámica, que se suele utilizar para comprobar que la transmisión de video es correcta. La forma más sencilla de generar patrones de video es utilizar las coordenadas para calcular el color de cada pixel.
-Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el core PxsBarsColorPattern utiliza los bits 5, 4 y 3 de las coordenadaX como canales RGB. Estos bits solo cambian cada 8 posiciones generando un patrón de barras verticales (ver ColorBarsStream.ice).   
+Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el core `PxsBarsColorPattern` utiliza los bits 5, 4 y 3 de las coordenadaX como canales RGB. Estos bits solo cambian cada 8 posiciones generando un patrón de barras verticales (ver `ColorBarsStream.ice`).   
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/VPattern.JPG)
 
-**Patrones generados con imágenes** otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero .list y el comando:
+**Patrones generados con imágenes** otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero `.list `y el comando:
 * `$readmemh(FILE, memory)` si los pixels están escritos en hexadecimal
 * `$readmemb(FILE, memory)` si los pixels están escritos en binario
 
-El core PxsLogoPattern genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
-* addr= Y*ancho + X
+El core `PxsLogoPattern` genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
+* `addr<= Y*ancho + X`
 
 Si las dimensiones de la imagen son potencias de 2, la dirección puede generarse fácilmente concatenando las coordenadas X,Y del pixel y ahorrando operaciones (recursos de la FPGA):
-* addr={Y,X}
+* `addr<={Y,X}`
 
 ## Capas de video (Overlays)
 Un **overlay** se utiliza para dibujar una imagen, estática o dinámica, sobre un stream de video. Los pixels de un overlay se superponen a los pixels del stream original a modo de capas.
-El core PxsGridOverlay superpone a los pixels de entrada líneas verticales y horizontales generando una cuadrícula sobre la imagen original (ver XorGridOveraly.ice)
+El core `PxsGridOverlay` superpone a los pixels de entrada líneas verticales y horizontales generando una cuadrícula sobre la imagen original (ver `XorGridOveraly.ice`)
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/GOverlay.JPG)
 Un ejemplo de overlay dinámico es el core PxsBall que genera una capa en la que una pelota cuadrada rebota contra los bordes de la imagen visible.
-En el ejemplo XorGridBallOverlay.ice se puede ver el efecto de superponer varios overlays al stream original que es un patrón tipo xor.
+En el ejemplo `XorGridBallOverlay.ice` se puede ver el efecto de superponer varios overlays al stream original que es un patrón tipo xor.
 ![](https://github.com/sergicuen/collection-iPxs/tree/blob/wiki/img/XorGBOverlay.JPG)
 
-**Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core PxsBouncingLogo visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor
+**Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor
 
 ## Cores de control
 Estos cores se utilizan para controlar el flujo de uno o varios stream.
 El más sencillo es un multiplexor que permite selecionar entre dos streams distintos en función de un valor de control.
-En el ejemplo Mux2ConstStream.ice se utiliza el PxsMux para controlar que patrón de video se muestra (Color constante "011" o "101") en función del estado del botón.
+En el ejemplo `Mux2ConstStream.ice` se utiliza el `PxsMux` para controlar que patrón de video se muestra (Color constante "011" o "101") en función del estado del botón.
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/Mux2.JPG)
 
-La señal de control puede ser más compleja, por ejemplo en Mux2Logo.ice la señal de control cambia en función de la posición del pixel en el monitor. El efecto es que un stream se muestra sólo en una zona central cuadrada y el otro fuera de esta zona
+La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la señal de control cambia en función de la posición del pixel en el monitor. El efecto es que un stream se muestra sólo en una zona central cuadrada y el otro fuera de esta zona
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/MuxCtrl.JPG)
 
