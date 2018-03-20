@@ -29,7 +29,7 @@ Un stream tipo VGA incluye los elementos mínimos para generar una señal de vid
 
 Los streams conectan un core fuente con otro core destino, formando cadenas de procesamiento/transmisión de los streams. Los cores de iPXS están diseñados para procesar un dato por ciclo de reloj pudiendo generar largos **pipelines** de procesamiento.
 
-![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/BasicProject.JPG)
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/Stream.JPG)
 
 Dentro de un core se puede procesar cualquier elemento del stream (pixels, coordenadas, etc...) o bien controlar el flujo de estos.
 Por defecto, los cores iPXS trabajan con el formato de video progresivo (no entrelazado) y pixeles codificados en RGB111 (1bit por canal de color), ya que están concebidos para FPGAs de baja capacidad. Sin embargo, pueden adaptarse fácilmente a otros formatos con mayor profundidad de color.
