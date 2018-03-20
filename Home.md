@@ -28,7 +28,7 @@ iPXS trabaja con **streams** de video. Un stream es un contenedor que incluye  a
 Un stream tipo VGA incluye los elementos mínimos para generar una señal de video con resolución VGA (640x480).
 
 Los streams conectan un core fuente con otro core destino, formando cadenas de procesamiento/transmisión de los streams. Los cores de iPXS están diseñados para procesar un dato por ciclo de reloj pudiendo generar largos **pipelines** de procesamiento.
-
+![](https://github.com/sergicuen/collection-iPxs/tree/master/wiki/img/Stream.JPG)
 ![](https://github.com/sergicuen/collection-iPxs/tree/master/wiki/img/Stream.JPG)
 
 Dentro de un core se puede procesar cualquier elemento del stream (pixels, coordenadas, etc...) o bien controlar el flujo de estos.
@@ -48,8 +48,8 @@ Por ejemplo, podemos cambiar el color del monitor cada 8 pixels. Para ello el co
 ![](https://github.com/sergicuen/collection-iPxs/tree/master/wiki/img/VPattern.JPG)
 
 **Patrones generados con imágenes** otra forma de generar patrones es visualizar de forma repetitiva una imagen almacenada en una ROM interna. La memoria puede inicializarse, durante el proceso de síntesis, a través de un  fichero .list y el comando:
-* $readmemh(FILE, memory) si los pixels están escritos en hexadecimal
-* $readmemh(FILE, memory) si los pixels están escritos en binario
+* `$readmemh(FILE, memory)` si los pixels están escritos en hexadecimal
+* `$readmemh(FILE, memory)` si los pixels están escritos en binario
 
 El core PxsLogoPattern genera un patrón en base a una imagen de tamaño 64x64 y con resolución de 1bit/pixel. La dirección para acceder al pixel (X,Y) en una memoria lineal se calcula como:
 * addr= Y*ancho + X
