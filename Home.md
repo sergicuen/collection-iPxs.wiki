@@ -71,7 +71,7 @@ En el ejemplo `XorGridBallOverlay.ice` se puede ver el efecto de superponer vari
 
 **Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor.
 
-## Cores de control
+## Cores de control de streams
 Estos cores se utilizan para controlar el flujo de uno o varios stream.
 El más sencillo es un multiplexor que permite selecionar entre dos streams distintos en función de un valor de control.
 En el ejemplo `Mux2ConstStream.ice` se utiliza el `PxsMux` para controlar que patrón de video se muestra (Color constante "011" o "101") en función del estado del botón.
