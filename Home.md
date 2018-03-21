@@ -17,7 +17,7 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ### Compatibilidad
 Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
-Para aquellas placas que no incluyan salida VGA se recomienda consultar este [tutorial](https://github.com/Obijuan/MonsterLED/wiki) del maestro Obijuan, donde se puede encontrar una sencilla implementación de adaptador de señales digitales a VGA 
+Para aquellas placas que no incluyan salida VGA se recomienda consultar este [tutorial](https://github.com/Obijuan/MonsterLED/wiki) del maestro Obijuan, donde se puede encontrar una sencilla implementación de adaptador de señales digitales a VGA.
 
 
 ## Conceptos básicos
@@ -69,7 +69,7 @@ Un ejemplo de overlay dinámico es el core PxsBall que genera una capa en la que
 En el ejemplo `XorGridBallOverlay.ice` se puede ver el efecto de superponer varios overlays al stream original que es un patrón tipo xor.
 ![](https://github.com/sergicuen/collection-iPxs/tree/blob/wiki/img/XorGBOverlay.JPG)
 
-**Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor
+**Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor.
 
 ## Cores de control
 Estos cores se utilizan para controlar el flujo de uno o varios stream.
@@ -84,7 +84,7 @@ La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la s
 
 
 ## Créditos
-El proyecto iPXS se ha nutrido de la información obtenida de los siguientes proyectos:
+Para el desarrollo de iPXS se ha utilizado información de los siguientes proyectos:
 * [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki) de @Obijuan
 * [Screen-logo](https://github.com/juanmard/screen-logo) de @Juanmard
 
