@@ -23,7 +23,7 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/pacman.gif)
 
-![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/PoPr.gif)
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/PoP.gif)
 * Captura y Procesamiento de imágenes
 
 ### Compatibilidad
