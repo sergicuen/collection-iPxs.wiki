@@ -12,8 +12,14 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 * Salvapantallas con elementos dinámicos
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/wars1.gif)
 * Consola de texto para microcontroladores
+(en el TODO ;-))
+* Animaciones
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/XmasWars.gif)
 * Retro-videojuegos básicos
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/Fronton.gif)
 * Retro-videojuegos basados en sprites
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/pacman.gif)
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/PoPr.gif)
 * Captura y Procesamiento de imágenes
 
 ### Compatibilidad
