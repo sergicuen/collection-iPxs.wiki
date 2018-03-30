@@ -13,18 +13,20 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/wars1.gif)
 
-* Consola de texto para microcontroladores(en el TODO ;-))
+* Consola de texto para microcontroladores (TODO ;-))
 * Animaciones
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/XmasWars.gif)
 
 * Retro-videojuegos básicos
+
 * Retro-videojuegos basados en sprites
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/pacman.gif)
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/PoP.gif)
-* Captura y Procesamiento de imágenes
+
+* Captura y Procesamiento de imágenes (TODO ;-))
 
 ### Compatibilidad
 Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
