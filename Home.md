@@ -119,14 +119,10 @@ Para ilustrar este concepto, el ejemplo `Videogame101` implementa el mismo dise�
 
 La [collection Pong](https://github.com/juanmard/collection-Pong) de @Juanmard es un brillante ejemplo de como desarrollar videojuegos utilizando este esquema.
 
+## Desarrollo de videojuegos basados en _sprites_
+Un _sprite_ no es más que una pequeña imagen o mapa de bits. Los sprites pueden utilizarse para dibujar tanto los elementos móviles de un videojuego (igual que hicimos en las animaciones) como las partes estáticas (el fondo, los obstáculos, etc...). 
+En el caso de las imágenes de fondo de un videojuego, la utilización de _sprites_ supone un gran ahorro en almacenamiento. En lugar de guardar una imagen completa (640x480), lo que se hace es guardar sólo los pequeños trozos que se repiten a lo largo de toda la imagen. Colocando estos _sprites_ en las posiciones correctas se puede recomponer la imagen completa
 
-
-
-
-
-
- iPxs pueden utilizarse para la visualización de videojuegos básic La parte visual de juego se implementa mediante la superposición de distintos overlays y la dinámica del juego se define en un bloque de control adicional.
-Aunqje  ambos aspectos: visualización y control se encuentran en el mismo bloque
 
 
 ## Créditos
