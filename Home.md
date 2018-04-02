@@ -100,18 +100,24 @@ La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la s
 
 ## Animaciones
 Para generar animaciones se utiliza una secuencia de imágenes almacenadas en memoria interna. En el ejemplo `BouncingBallSprites.ice` se dispone de una ROM con una secuencia de cuatro imágenes (_sprites_). Las imágenes se van mostrando secuencialmente cada cierto número de _frames_ dando la sensación de que la pelota está girando. 
-En este ejemplo las imágenes son de 16x16 pixeles y 2bits/pixel ocupando una memoria de tamaño de 4*16*16*2b, o lo que es lo mismo 1024 posiciones de 2b (1Kx2b). 
+En este ejemplo las imágenes son de 16x16 pixeles y 2bits/pixel ocupando una memoria de tamaño de 4x16x16x2b, o lo que es lo mismo 1024 posiciones de 2b (1Kx2b). 
 
 `reg  [1:0] sprite [n_sprite*width_sprite*height_sprite-1:0]`
 
-Las FPGA iCE40 disponen de memoria en bloques configurables (BRAM). Cada bloque tiene un tamaño de 4Kbits, y soporta las configuraciones: 256x16b, 512x8b, 1Kx4b y 2Kx2b. Por tanto, en este caso, la ROM ocupará la mitad de un bloque BRAM.
+Las FPGA iCE40 disponen de memoria en bloques configurables (BRAM). Cada bloque tiene un tamaño de 4Kbits, y soporta las configuraciones: 256x16b, 512x8b, 1Kx4b y 2Kx2b. En el ejemplo, la ROM ocupará la mitad de un bloque de memoria.
 
 ## Desarrollo de videojuegos básicos
-Un videojuego básico está formado por dos tipos de bloques: visualización y control de la dinámica del juego. En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada de tamaño `SIZE_BALL`, mientras que el bloque de control solo actúa al final de cada frame actualizando la posición `(x_ball, y_ball)` y la dirección `(dx,dy)` de la pelota. Aunque en este caso ambos bloques sen encuentran en el mismo IP, lo habitual será implementar los bloques por separado, lo que hará más claro el diseño y facilitará la depuración.
+Un videojuego básico está formado por dos tipos de bloques: 
+* visualización
+* control de la dinámica del juego
 
-Para ilustrar este concepto, el ejemplo `Videogame101` implementa el mismo diseño que `BouncingBall` pero con bloques separados. Los bloques `PxsRGB` y `PxsBall` constituyen el bloque de visualización, mientras que `PxsVGAEndFrame` y `BallUpdate` implementan el bloque de control del videojuego.
+En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada de tamaño `SIZE_BALL`, mientras que el bloque de control solo actúa al final de cada frame actualizando la posición `(x_ball, y_ball)` y la dirección `(dx,dy)` de la pelota. Aunque en este caso ambos bloques se encuentran en el mismo IP, lo habitual será implementar los bloques por separado, lo que hará más claro el diseño y facilitará la depuración.
 
-La collection Pong de 
+Para ilustrar este concepto, el ejemplo `Videogame101` implementa el mismo diseño que `BouncingBall` pero separando la visualización y el control. `PxsRGB` y `PxsBall` constituyen el bloque de visualización, mientras que `PxsVGAEndFrame` y `BallUpdate` implementan el bloque de control del videojuego.
+
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/videojuego101.jpg)
+
+La [collection Pong](https://github.com/juanmard/collection-Pong) de @Juanmard es un brillante ejemplo de como desarrollar videojuegos utilizando este esquema.
 
 
 
