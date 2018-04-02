@@ -9,6 +9,9 @@ iPXS sigue el modelo de procesamiento de streams utilizado en Pxs y reduce algun
 Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 * Generador de video VGA
 * Visualizador de imágenes estáticas
+
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/logopattern.jpg)
+
 * Salvapantallas con elementos dinámicos
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/wars1.gif)
