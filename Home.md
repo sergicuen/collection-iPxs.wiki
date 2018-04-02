@@ -107,7 +107,16 @@ En este ejemplo las imágenes son de 16x16 pixeles y 2bits/pixel ocupando una me
 Las FPGA iCE40 disponen de memoria en bloques configurables (BRAM). Cada bloque tiene un tamaño de 4Kbits, y soporta las configuraciones: 256x16b, 512x8b, 1Kx4b y 2Kx2b. Por tanto, en este caso, la ROM ocupará la mitad de un bloque BRAM.
 
 ## Desarrollo de videojuegos básicos
-Un videojuego básico está formado por dos tipos de bloques: visualización y control de la dinámica del juego. En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada, mientras que el bloque de control solo actúa al final de cada frame actualizando 
+Un videojuego básico está formado por dos tipos de bloques: visualización y control de la dinámica del juego. En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada de tamaño `SIZE_BALL`, mientras que el bloque de control solo actúa al final de cada frame actualizando la posición `(x_ball, y_ball)` y la dirección `(dx,dy)` de la pelota. Aunque en este caso ambos bloques sen encuentran en el mismo IP, lo habitual será implementar los bloques por separado, lo que hará más claro el diseño y facilitará la depuración.
+
+Para ilustrar este concepto, el ejemplo `Videogame101` implementa el mismo diseño que `BouncingBall` pero con bloques separados. Los bloques `PxsRGB` y `PxsBall` constituyen el bloque de visualización, mientras que `PxsVGAEndFrame` y `BallUpdate` implementan el bloque de control del videojuego.
+
+La collection Pong de 
+
+
+
+
+
 
 
  iPxs pueden utilizarse para la visualización de videojuegos básic La parte visual de juego se implementa mediante la superposición de distintos overlays y la dinámica del juego se define en un bloque de control adicional.
