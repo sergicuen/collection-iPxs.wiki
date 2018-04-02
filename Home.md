@@ -16,7 +16,6 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/wars1.gif)
 
-* Consola de texto para microcontroladores (TODO ;-))
 * Animaciones
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/XmasWars.gif)
@@ -29,7 +28,8 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/PoP.gif)
 
-* Captura y Procesamiento de imágenes (TODO ;-))
+* Consola de texto para microcontroladores (TODO)
+* Captura y Procesamiento de imágenes (TODO)
 
 ### Compatibilidad
 Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
@@ -85,7 +85,7 @@ Un ejemplo de overlay dinámico es el core PxsBall que genera una capa en la que
 En el ejemplo `XorGridBallOverlay.ice` se puede ver el efecto de superponer varios overlays al stream original que es un patrón tipo xor.
 ![](https://github.com/sergicuen/collection-iPxs/tree/blob/wiki/img/XorGBOverlay.JPG)
 
-**Overlays dinámicos con imágenes**: también se pueden utilizar imágenes guardadas en memorias ROM internas para generar overlays de imágenes en movimiento. Por ejemplo la pelota de PxsBall se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor.
+**Overlays imágenes**: también se pueden generar overlays con imágenes almacenadas en memorias ROM internas. Por ejemplo la pelota de `PxsBouncingBall` se puede sustituir por la imagen de un Logotipo almacenado en memoria. El core `PxsBouncingLogo` visualiza un logo de tamaño arbitrario rebotando contra los límites del monitor.
 
 ## Cores de control de streams
 Estos cores se utilizan para controlar el flujo de uno o varios stream.
@@ -97,6 +97,21 @@ En el ejemplo `Mux2ConstStream.ice` se utiliza el `PxsMux` para controlar que pa
 La señal de control puede ser más compleja, por ejemplo en `Mux2Logo.ice` la señal de control cambia en función de la posición del pixel en el monitor. El efecto es que un stream se muestra sólo en una zona central cuadrada y el otro fuera de esta zona.
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/MuxCtrl.JPG)
+
+## Animaciones
+Para generar animaciones se utiliza una secuencia de imágenes almacenadas en memoria interna. En el ejemplo `BouncingBallSprites.ice` se dispone de una ROM con una secuencia de cuatro imágenes (_sprites_). Las imágenes se van mostrando secuencialmente cada cierto número de _frames_ dando la sensación de que la pelota está girando. 
+En este ejemplo las imágenes son de 16x16 pixeles y 2bits/pixel ocupando una memoria de tamaño de 4*16*16*2b, o lo que es lo mismo 1024 posiciones de 2b (1Kx2b). 
+
+`reg  [1:0] sprite [n_sprite*width_sprite*height_sprite-1:0]`
+
+Las FPGA iCE40 disponen de memoria en bloques configurables (BRAM). Cada bloque tiene un tamaño de 4Kbits, y soporta las configuraciones: 256x16b, 512x8b, 1Kx4b y 2Kx2b. Por tanto, en este caso, la ROM ocupará la mitad de un bloque BRAM.
+
+## Desarrollo de videojuegos básicos
+Un videojuego básico está formado por dos tipos de bloques: visualización y control de la dinámica del juego. En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada, mientras que el bloque de control solo actúa al final de cada frame actualizando 
+
+
+ iPxs pueden utilizarse para la visualización de videojuegos básic La parte visual de juego se implementa mediante la superposición de distintos overlays y la dinámica del juego se define en un bloque de control adicional.
+Aunqje  ambos aspectos: visualización y control se encuentran en el mismo bloque
 
 
 ## Créditos
