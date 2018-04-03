@@ -22,6 +22,8 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 
 * Retro-videojuegos básicos
 
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/fronton.gif)
+
 * Retro-videojuegos basados en sprites
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/pacman.gif)
@@ -122,10 +124,27 @@ La [collection Pong](https://github.com/juanmard/collection-Pong) de @Juanmard e
 ## Desarrollo de videojuegos basados en _sprites_
 Un _sprite_ no es más que una pequeña imagen o mapa de bits. Los sprites pueden utilizarse para dibujar tanto los elementos móviles de un videojuego (igual que hicimos en las animaciones), como las partes estáticas (el fondo, los obstáculos, etc...). 
 
+En el ejemplo `SpriteGame101`, se utiliza un _sprite_ de 16x16 pixels por cada componente del juego: 0=fondo negro, 1=pacman abierto, 2=pacman cerrado, 3=fantasma. Por tanto solo es necesario una ROM de tamaño 4x16x16 (4bits/pixel) para almacenar todos los elementos.  
+
+`reg  [3:0] bmps [nsprites*width*height-1:0]; //ROMsprites`
+
+Como una pantalla completa tiene una resolución de 640x480 pixels, esto nos da un tablero de juego de 40x30 posiciones posibles para los _sprites_ (640/16, 480/16). Por tanto, una pantalla de juego se codifica mediante una memoria RAM de 40x30 posiciones, donde en cada posición se guarda el número del _sprite_ a dibujar. 
+
+`reg [nsprites-1:0] mem [(rows*cols)-1:0]; //RAMtablero`
+
+Por ejemplo si queremos mostrar el pacman abierto en la posición (0,0) del tablero y a continuación el fantasma, el contenido de la RAM sería:  mem[0]=1; mem[1]=3; mem[2]=0; mem[3]=0;......mem[40x30-1]=0;
+
+
+El ejemplo `Pacman`, utiliza los sprites para dibujar los personajes del juego en un tablero del mismo tamaño. En este caso, sólo tenemos 4 sprites: pacman abierto, pacman cerrado, fantasma y fondo negro. Para generar el movimiento de los personajes, hay que actualizar su posición en el tablero cada cierto número de frames. Para ello, existe un bloque que, una vez finalizado el frame, accede a la RAMtablero y cambia la posición de los sprites: primero borra el personaje de su antigua posición (escribiendo el sprite de fondo) y después escribe el sprite de personaje en la siguiente posición de éste.
+
 En el caso de las imágenes de fondo, la utilización de _sprites_ supone un gran ahorro en almacenamiento ya que, en lugar de guardar una imagen completa (640x480), lo que se hace es guardar sólo los pequeños trozos que se repiten a lo largo de toda la imagen.
  
 Por ejemplo en la imagen inferior se pueden identificar algunos bloques de pixels que se repiten. En concreto, los bloques recuadrados en verde y azul pueden utilizarse para dibujar árboles pequeños. Si intercalamos el bloque recuadrado en blanco podremos dibujar árboles más grandes. Para generar un bosque bastaría con ir repitiendo estos _sprites_ en las posiciones correspondientes.
- 
+
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/bosque.JPG)
+
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/sprites.jpg) 
+
 Para dibujar un fondo de tamaño 640x480 a base de sprites de 16x16 pixels, necesitamos un tablero de 40 (640/16) por 30 (480/16) posiciones. En cada posición sólo hay que guardar el número del _sprite_ a dibujar.
 
 El ejemplo `XmasFPGA` sigue este esquema:
@@ -144,7 +163,7 @@ Para generar el bosque, la secuencia es la siguiente:
 
 Posteriormente se superpone un overlay con la imagen del trineo y su movimiento.
 
-El ejemplo `Pacman`, utiliza los sprites para dibujar los personajes del juego en un tablero del mismo tamaño. En este caso, sólo tenemos 4 sprites: pacman abierto, pacman cerrado, fantasma y fondo negro. Para generar el movimiento de los personajes, hay que actualizar su posición en el tablero cada cierto número de frames. Para ello, existe un bloque que, una vez finalizado el frame, accede a la RAMtablero y cambia la posición de los sprites: primero borra el personaje de su antigua posición (escribiendo el sprite de fondo) y después escribe el sprite de personaje en la siguiente posición de éste.
+
 
 ## Créditos
 Para el desarrollo de iPXS se ha utilizado información de los siguientes proyectos:
