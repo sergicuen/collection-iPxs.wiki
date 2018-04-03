@@ -137,6 +137,8 @@ Como una pantalla completa tiene una resolución de 640x480 pixels, esto nos da 
 
 Por ejemplo si queremos mostrar el pacman abierto en la posición (0,0) del tablero y a continuación el fantasma, el contenido de la RAM sería:  mem[0]=1; mem[1]=3; mem[2]=0; mem[3]=0;......mem[40x30-1]=0;
 
+![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/spritegame101.JPG)
+
 Para generar la pantalla del videojuego el bloque `DisplayGame` realiza el siguiente procedimiento:
 * En el stream de entrada lee las coordenadas del pixel dibujar y calcula su posición en el tablero. Con esta posición lee la RAMtablero y obtiene el número del _sprite_ correspondiente. 
 * Con el número del sprite, lee la ROMsprites y obtiene el valor del pixel a dibujar.
