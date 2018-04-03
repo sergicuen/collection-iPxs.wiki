@@ -116,7 +116,7 @@ Un videojuego básico está formado por dos tipos de bloques:
 * visualización
 * control de la dinámica del juego
 
-En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada de tamaño `SIZE_BALL`, mientras que el bloque de control solo actúa al final de cada frame actualizando la posición `(x_ball, y_ball)` y la dirección `(dx,dy)` de la pelota. Aunque en este caso ambos bloques se encuentran en el mismo IP, lo habitual será implementar los bloques por separado, lo que hará más claro el diseño y facilitará la depuración.
+En el ejemplo `PxsBouncingBall` el bloque de visualización se encarga de pintar una pelota cuadrada de tamaño `SIZE_BALL`, mientras que el bloque de control solo actúa al final de cada frame actualizando la posición `(x_ball, y_ball)` y la dirección `(dx,dy)` de la pelota. Aunque en este caso ambos bloques se encuentran en el mismo core, lo habitual será implementar los bloques por separado, lo que hará más claro el diseño y facilitará la depuración.
 
 Para ilustrar este concepto, el ejemplo `Videogame101` implementa el mismo diseño que `BouncingBall` pero separando la visualización y el control. `PxsRGB` y `PxsBall` constituyen el bloque de visualización, mientras que `PxsVGAEndFrame` y `BallUpdate` implementan el bloque de control del videojuego.
 
