@@ -34,7 +34,10 @@ Algunos ejemplos de proyectos que pueden realizarse con iPXS:
 * Captura y Procesamiento de imágenes (TODO)
 
 ### Compatibilidad
-Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...).
+Los cores iPXS incluyen dos versiones: la versión iceStudio (Pxs\*.ice) y la versión verilog (Pxs\*.v). Además se incluyen varios ejemplos que muestran la funcionalidad de los cores. Todos los diseños han sido probados en la placa [Icezum Alhambra](https://github.com/FPGAwars/icezum/wiki), pero son compatibles con cualquier placa que incluya una FPGA de la familia ICE40 de Lattice Semiconductor (TinyFPGA B2, NandLand Go, Blackice ...). 
+
+Por el momento los cores sólo soportan el formato de video VGA640x480 con una frecuencia de refresco de 72Hz y un pixel clock de 31.5MHz. Esta frecuencia se genera mediante un PLL interno de la FPGA a partir de una señal de referencia de 12MHz, proporcionada por un oscilador externo. En el caso de que la placa disponga de otra frecuencia de referencia, será necesario cambiar convenientemente la configuración del PLL (ver `VGASyncGen.v`). 
+
 Para aquellas placas que no incluyan salida VGA se recomienda consultar este [tutorial](https://github.com/Obijuan/MonsterLED/wiki) del maestro Obijuan, donde se puede encontrar una sencilla implementación de adaptador de señales digitales a VGA.
 
 
@@ -158,7 +161,11 @@ El ejemplo `XmasFPGA` sigue este esquema:
 
 * Una vez dibujado el fondo, se superpone un overlay con la imagen del trineo y su movimiento.
 
-
+## TODO
+- **Consola de texto para microcontroladores** puede implementarse como un buffer de texto donde se almacenan los códigos ascii de los caracteres a visualizar y una ROM con las fuentes en tamaño 8x8 pixels. 
+- **Herramientas para la conversión de BMPs a texto**  el programa debe aceptar como entrada un fichero de imagen BMP, la resolución de salida (1b/pixel, 2b/pixel, etc...) y el formato de salida (binario, hexadecimal). El resultado será un fichero de texto .list con un dato por pixel.
+- **Soporte para distintos modos VGA** QVGA320x240, SVGA800x600, HD720p
+- Envíame tus sugerencias por twitter a @sergicuen 
 
 ## Créditos
 Para el desarrollo de iPXS se ha utilizado información de los siguientes proyectos:
