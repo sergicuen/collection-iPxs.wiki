@@ -134,10 +134,15 @@ Como una pantalla completa tiene una resolución de 640x480 pixels, esto nos da 
 
 Por ejemplo si queremos mostrar el pacman abierto en la posición (0,0) del tablero y a continuación el fantasma, el contenido de la RAM sería:  mem[0]=1; mem[1]=3; mem[2]=0; mem[3]=0;......mem[40x30-1]=0;
 
+Para generar la pantalla del videojuego el bloque `DisplayGame` realiza el siguiente procedimiento:
+* En el stream de entrada lee las coordenadas del pixel dibujar y calcula su posición en el tablero. Con esta posición lee la RAMtablero y obtiene el número del _sprite_ correspondiente. 
+* Con el número del sprite, lee la ROMsprites y obtiene el valor del pixel a dibujar.
+* Este valor lo escribe en el stream de salida.
 
-El ejemplo `Pacman`, utiliza los sprites para dibujar los personajes del juego en un tablero del mismo tamaño. En este caso, sólo tenemos 4 sprites: pacman abierto, pacman cerrado, fantasma y fondo negro. Para generar el movimiento de los personajes, hay que actualizar su posición en el tablero cada cierto número de frames. Para ello, existe un bloque que, una vez finalizado el frame, accede a la RAMtablero y cambia la posición de los sprites: primero borra el personaje de su antigua posición (escribiendo el sprite de fondo) y después escribe el sprite de personaje en la siguiente posición de éste.
+Para generar el movimiento de los personajes, hay que cambiar su posición en el tablero cada cierto número de frames. Para ello, el bloque `PxsGameUpdate` accede a la RAMtablero y cambia la posición de los sprites: primero borra el personaje de su antigua posición (escribiendo el sprite de fondo) y después escribe el sprite de personaje en la siguiente posición. Para no interferir con la visualización, este procedimiento sólo se activa una vez se haya llegado al fin del frame. Además la RAM tablero dispone de dos puertos separados: uno de lectura, que utiliza `DisplayGame`, y otro de escritura, que utiliza `PxsGameUpdate`.
 
-En el caso de las imágenes de fondo, la utilización de _sprites_ supone un gran ahorro en almacenamiento ya que, en lugar de guardar una imagen completa (640x480), lo que se hace es guardar sólo los pequeños trozos que se repiten a lo largo de toda la imagen.
+
+**Animaciones complejas** En el caso de las imágenes de fondo complejas, la utilización de _sprites_ supone un gran ahorro en almacenamiento ya que, en lugar de guardar una imagen completa (640x480), lo que se hace es guardar sólo los pequeños trozos que se repiten a lo largo de toda la imagen.
  
 Por ejemplo en la imagen inferior se pueden identificar algunos bloques de pixels que se repiten. En concreto, los bloques recuadrados en verde y azul pueden utilizarse para dibujar árboles pequeños. Si intercalamos el bloque recuadrado en blanco podremos dibujar árboles más grandes. Para generar un bosque bastaría con ir repitiendo estos _sprites_ en las posiciones correspondientes.
 
@@ -145,23 +150,13 @@ Por ejemplo en la imagen inferior se pueden identificar algunos bloques de pixel
 
 ![](https://github.com/sergicuen/collection-iPxs/blob/master/wiki/img/sprites.jpg) 
 
-Para dibujar un fondo de tamaño 640x480 a base de sprites de 16x16 pixels, necesitamos un tablero de 40 (640/16) por 30 (480/16) posiciones. En cada posición sólo hay que guardar el número del _sprite_ a dibujar.
-
 El ejemplo `XmasFPGA` sigue este esquema:
+
 * La imagen de fondo está formada por 16 sprites de tamaño 16x16, y cada pixel se representa con 4bits (hasta 16 colores).
 
-`reg  [3:0] bmps [nsprites*width*height-1:0]; //ROMsprites`
-
 * El tablero está compuesto por 40x30 posiciones, cada una puede tomar el valor de 0 a 16 (4bits) para indicar uno de los sprites.
-  
-`reg [nsprites-1:0] mem [(rows*cols)-1:0]; //RAMtablero`
 
-Para generar el bosque, la secuencia es la siguiente:
-
-* Para cada pixel a dibujar se calcula su posición en el tablero y se obtiene el número del _sprite_ correspondiente (leyendo la RAMtablero) 
-* Se lee la posición correspondiente del _sprite_ y se obtiene el valor del pixel a dibujar 
-
-Posteriormente se superpone un overlay con la imagen del trineo y su movimiento.
+* Una vez dibujado el fondo, se superpone un overlay con la imagen del trineo y su movimiento.
 
 
 
