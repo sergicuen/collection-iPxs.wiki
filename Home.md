@@ -164,6 +164,7 @@ El ejemplo `XmasFPGA` sigue este esquema:
 Para el desarrollo de iPXS se ha utilizado información de los siguientes proyectos:
 * [MonsterLED](https://github.com/Obijuan/MonsterLED/wiki) de @Obijuan
 * [Screen-logo](https://github.com/juanmard/screen-logo) de @Juanmard
+* [collection-Pong](https://github.com/juanmard/collection-Pong) de @Juanmard. Los bloques PxsDigit, PxsBall y PxsFrameUpdate se han incorporado a iPXS. 
 
 ## Autor
 
